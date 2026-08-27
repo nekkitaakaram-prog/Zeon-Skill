@@ -1,0 +1,48 @@
+{% extends 'dashboard.html' %}
+{% block title %} create-skill {% endblock %}
+{% block dashboard %}  {% endblock %}
+{% block categories %}  {% endblock %}
+{% block skills %} active {% endblock %}
+
+{% block content %}
+  <div class="skills-card mb-4">
+    <div class="section-header p-2">
+        <h4>Create New Skill</h4>
+        <form class="d-grid gap-1" method="POST" action="{{ url_for('createskill') }}" id="createSkillForm">
+
+            <label class="form-label">Skill Name</label>
+            <input type="text"  name="name" class="form-control" placeholder="Enter skill name" required>
+          
+            <label class="form-label">Description</label>
+            <textarea name="description" id="description" class="form-control"></textarea>
+
+            <label class="form-label">Category</label>
+            <select name="category_id" class="form-select text-muted">
+              <option value="Select Category" disabled selected>Select Category</option>
+              {% for cat in categories %}
+              <option value="{{ cat.id }}">{{ cat.name }}</option>
+              {% endfor %}
+            </select>
+
+            <label class="form-label">Skill Level</label>
+            <select name="level" class="form-select text-muted" required>
+              <option value="Select Level" disabled selected>Select Level</option>
+              <option value="Intermediate Level">Intermediate Level</option>
+              <option value="Mid-Level">Mid-Level</option>
+              <option value="Advanced Level">Advanced Level</option>
+            </select>
+
+            <h6 class="mt-4"><b>Questions & Answers</b></h6>
+            <div id="questionsContainer"></div>
+
+            <div class="d-flex gap-2 mt-2">
+                <!-- IMPORTANT: type="button" so it doesn't submit the form -->
+                <button type="button" id="addQuestionBtn" class="btn btn-secondary">+ Add Question</button>
+                <button type="submit" class="btn btn-primary ms-auto">Save Skill</button>
+             </div>
+        </form>
+    </div>
+  </div>
+
+  
+{% endblock %}

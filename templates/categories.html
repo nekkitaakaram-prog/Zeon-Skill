@@ -1,0 +1,80 @@
+{% extends 'dashboard.html' %}
+{% block title %} categories {% endblock %}
+{% block dashboard %}  {% endblock %}
+{% block categories %}active{% endblock %}
+
+{% block content %}
+<!--categories table-->
+      <div class="d-flex flex-row justify-content-between">
+        <h3 class="Categories">Categories</h3>
+        <!-- Button trigger modal -->
+        <button
+          type="button"
+          class="btn btn-primary h-75"
+          data-bs-toggle="modal"
+          data-bs-target="#exampleModal">
+          + Add Category
+        </button>
+      </div>
+      <!-- Modal -->
+      <div
+        class="modal fade"
+        id="exampleModal"
+        tabindex="-1"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form action="{{ url_for('categories') }}" method="POST">
+              <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">
+                  Add New Category
+                </h1>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p>Category Name</p>
+                <input
+                  type="text"
+                  placeholder="Enter Category Name"
+                  class="form-control border w-100 p-2 rounded"
+                  name="name" required />
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Save</button>
+              </div>
+           </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-card mb-4">
+        <div
+          class="section-header d-flex justify-content-between align-items-center"
+        ></div>
+        <div class="table-responsive">
+          <table class="custom-table category-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Category Name</th>
+              </tr>
+            </thead>
+             {% for cat in categories %}
+            <tbody>
+              <tr>
+                <td>{{ cat.id }}</td>
+                <td>{{ cat.name }}</td>
+              </tr>
+            </tbody>
+             {% endfor %}
+          </table>
+        </div>
+      </div>
+{% endblock %}

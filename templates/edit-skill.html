@@ -1,0 +1,121 @@
+{% extends 'dashboard.html' %}
+{% block title %} edit-skill {% endblock %}
+
+{% block content %}
+<div class="skills-card mb-4">
+  <div class="section-header p-2">
+    <h4>Edit Skill</h4>
+    <form method="POST" action="{{ url_for('editskill', id=skill.id) }}">
+      
+      <!-- Skill details -->
+      <label class="form-label">Skill Name</label>
+      <input type="text" class="form-control mb-2" name="name" value="{{ skill.name }}" required>
+
+      <label class="form-label">Description</label>
+      <textarea class="form-control mb-2" name="description">{{ skill.description }}</textarea>
+
+      <label class="form-label">Category</label>
+      <select name="category_id" class="form-select mb-2" required>
+        <option value="" disabled>Select Category</option>
+        {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if skill.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label class="form-label">Skill Level</label>
+      <select name="level" class="form-select mb-3" required>
+        <option value="" disabled>Select Level</option>
+        <option value="Intermediate" {% if skill.level=='Intermediate' %}selected{% endif %}>Intermediate</option>
+        <option value="Midlevel" {% if skill.level=='Midlevel' %}selected{% endif %}>Midlevel</option>
+        <option value="Advanced" {% if skill.level=='Advanced' %}selected{% endif %}>Advanced</option>
+      </select>
+
+      <!-- Questions -->
+      <div id="questionsContainer" data-existing-count="{{ skill.questions|length }}">
+        {% for question in skill.questions %}
+          {% set q_index = loop.index0 %}
+          <div class="question-item mb-3 border rounded p-3" data-existing="1">
+            <input type="hidden" name="question_ids[]" value="{{ question.id }}">
+            <label class="form-label">Question {{ loop.index }}</label>
+            <input type="text" class="form-control mb-2" name="questions[]" value="{{ question.question_text }}" required>
+
+            {% set opts = ['A','B','C','D'] %}
+            {% for i in range(4) %}
+              {% set opt_letter = opts[i] %}
+              {% set ans_text = question.answers[i].answer_text if i < question.answers|length else "" %}
+              {% set ans_correct = question.answers[i].is_correct if i < question.answers|length else False %}
+              <div class="input-group mb-1">
+                <span class="input-group-text">{{ opt_letter }}</span>
+                <input type="text" class="form-control" name="option_{{ opt_letter|lower }}[]" 
+                      value="{{ ans_text }}" required>
+                <div class="input-group-text">
+                  <input type="radio" name="correct_answer[{{ q_index }}]" value="{{ opt_letter }}" 
+                        {% if ans_correct %}checked{% endif %}> Correct
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Footer buttons inside form -->
+      <div class="d-flex justify-content-between mt-3">
+        <button type="button" id="addQuestionBtnEdit" class="btn btn-secondary">+ Add Question</button>
+        <button type="submit" class="btn btn-primary">Save Skill</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  const container = document.getElementById('questionsContainer');
+  const addBtn = document.getElementById('addQuestionBtnEdit');
+  const existingCount = parseInt(container.dataset.existingCount || '0', 10);
+  let newCount = 0;
+
+  function makeNewBlock(indexGlobal) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'question-item mb-3 border rounded p-3';
+    wrapper.dataset.existing = '0';
+
+    wrapper.innerHTML = `
+      <label class="form-label">Question ${indexGlobal + 1}</label>
+      <input type="text" class="form-control mb-2" name="new_questions[]" required>
+      ${['A','B','C','D'].map(opt => `
+        <div class="input-group mb-1">
+          <span class="input-group-text">${opt}</span>
+          <input type="text" class="form-control" name="new_option_${opt.toLowerCase()}[]" required>
+          <div class="input-group-text">
+            <input type="radio" name="correct_answer[${indexGlobal}]" value="${opt}"> Correct
+          </div>
+        </div>
+      `).join('')}
+    `;
+    return wrapper;
+  }
+
+  function renumberNewBlocks() {
+    const newBlocks = Array.from(container.querySelectorAll('.question-item[data-existing="0"]'));
+    newBlocks.forEach((blk, idx) => {
+      const idxGlobal = existingCount + idx;
+      const label = blk.querySelector('.form-label');
+      if(label) label.textContent = 'Question ' + (idxGlobal + 1);
+      blk.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.name = 'correct_answer[' + idxGlobal + ']';
+      });
+    });
+    newCount = newBlocks.length;
+  }
+
+  addBtn.addEventListener('click', function(){
+    const idx = existingCount + newCount;
+    const block = makeNewBlock(idx);
+    container.appendChild(block);
+    newCount++;
+    renumberNewBlocks();
+  });
+})();
+</script>
+{% endblock %}

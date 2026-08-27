@@ -1,0 +1,60 @@
+{% extends 'dashboard.html' %}
+{% block title %} skills-results {% endblock %}
+{% block dashboard %}  {% endblock %}
+{% block categories %}  {% endblock %}
+{% block skills %} active {% endblock %}
+
+{% block content %}
+      <div class="d-flex flex-row justify-content-between">
+        <h3 class="Categories">User Results</h3>
+      </div>
+      
+      <div class="skills-card mb-4">
+        <div
+          class="section-header d-flex justify-content-between align-items-center"
+        ></div>
+        <div class="table-responsive">
+          <table class="custom-table category-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Skill/Test</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for score in scores %}
+              <tr>
+                <td>{{ score.user_id }}</td>
+                <td>{{ score.user_name }}</td>
+                <td>{{ score.user_email }}</td>
+                <td>{{ score.skill.name if score.skill else 'N/A' }}</td>
+                <td>{{ score.score }}/{{ score.total }}</td>
+                <td>{{ "%.2f"|format(score.percentage) }}%</td>
+                <td>
+                  {% if score.percentage >= 50 %}
+                    <span class="badge bg-success">Pass</span>
+                  {% elif score.percentage >= 35 %}
+                    <span class="badge bg-warning">Average</span>
+                  {% else %}
+                    <span class="badge bg-danger">Fail</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="{{ url_for('viewresults' , user_score_id=score.id) }}">
+                    <button class="btn btn-info text-white">View</button>
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+{% endblock %}

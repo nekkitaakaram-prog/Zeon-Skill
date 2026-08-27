@@ -1,0 +1,109 @@
+{% extends 'dashboard.html' %}
+{% block title %} all-skill {% endblock %}
+{% block dashboard %}  {% endblock %}
+{% block categories %}  {% endblock %}
+{% block skills %} active {% endblock %}
+
+{% block content %}
+      <div class="d-flex flex-row justify-content-between">
+        <h3 class="Categories">Skills</h3>
+        <!-- Button trigger modal -->
+        <button
+          type="button"
+          class="btn btn-primary h-75"
+          data-bs-toggle="modal"
+          data-bs-target="#exampleModal"
+        >
+          + Create Skill
+        </button>
+      </div>
+      <!-- Modal -->
+      <div
+        class="modal fade"
+        id="exampleModal"
+        tabindex="-1"
+        aria-labelledby="exampleModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <form method="POST" action="{{ url_for('allskill') }}">
+              <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">
+                  Add New Skill
+                </h1>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p>Skill Name</p>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Enter Skill Name"
+                  class="form-control border w-100 p-2 rounded"
+                required/>
+
+                <p class="mt-3">Category</p>
+                <select name="category_id" class="form-control" required>
+                  <option value="" disabled selected>Select Category</option>
+                  {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                  {% endfor %}
+                </select>
+
+                <p class="mt-3">Level</p>
+                <select name="level" class="form-control" required>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Midlevel">Midlevel</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+
+              <div class="modal-footer">
+                <button type="button" class="btn btn-primary">Save</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-card mb-4">
+        <div
+          class="section-header d-flex justify-content-between align-items-center"
+        ></div>
+        <div class="table-responsive">
+          <table class="custom-table category-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Skill Name</th>
+                <th>Level</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+             {% for skill in skills %}
+            <tbody>
+              <tr>
+                <td>{{ skill.id }}</td>
+                <td>{{ skill.category.name if skill.category else 'No Category' }}</td>
+                <td>{{ skill.name }}</td>
+                <td>{{ skill.level }}</td>
+                <td>
+                    <a href="{{ url_for('editskill', id=skill.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ url_for('delete_skill', id=skill.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete?');">Delete</button>
+                    </form>
+                </td>
+              </tr>
+            </tbody>
+             {% endfor %}
+          </table>
+        </div>
+      </div>
+{% endblock %}

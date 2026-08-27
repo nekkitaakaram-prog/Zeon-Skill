@@ -1,0 +1,224 @@
+{% extends 'home.html' %}
+{% block title %} {{ skill.name }} Test | Zeon Skill {% endblock %}
+{% block styles %}
+    <style>
+      .question { display: none; }
+      .question.active { display: block; }
+    </style>
+{% endblock %}
+
+{% block header %}
+ <header id="mainHeader" class="position-fixed top-0 start-0 w-100 z-3">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm border-0">
+            <div class="container">
+
+                <a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='images/zeonskill.png') }}" alt="zeonskill" class="img-fluid" style="max-height:50px;"></a>
+
+                <button class="navbar-toggler d-md-block d-lg-none" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="offcanvas offcanvas-end d-md-block d-lg-none" tabindex="-1" id="offcanvasNavbar"
+                    aria-labelledby="offcanvasNavbarLabel">
+                    <div class="offcanvas-header">
+                        <img src="{{ url_for('static', filename='images/zeonskill.png') }}" alt="zeonskill" class="w-25 ">
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3 mb-3">
+                            <li class="nav-item">
+                                <a class="nav-link custom-nav-link active" href="#">About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link custom-nav-link" href="#">Why Choose Us</a>
+                            </li>
+                            <li class="nav-item ">
+                                <a class="nav-link custom-nav-link" href="{{ url_for('popularquiz') }}">Popular Quiz</a>
+                            </li>
+                        </ul>
+                        <a href="{{ url_for('logout') }}"
+                            class="btn bg-body-tertiary text-dark border border-2 border-dark rounded-2 px-4 py-2 fs-6">
+                            Logout
+                        </a>
+                    </div>
+                </div>
+
+
+                <div class="collapse navbar-collapse d-none d-lg-flex justify-content-end align-items-center">
+                    <ul class="navbar-nav me-3">
+                        <li class="nav-item mx-3">
+                            <a class="nav-link custom-nav-link active" href="#">About</a>
+                        </li>
+                        <li class="nav-item mx-3">
+                            <a class="nav-link custom-nav-link" href="#">Why Choose Us</a>
+                        </li>
+                        <li class="nav-item mx-3">
+                            <a class="nav-link custom-nav-link" href="{{ url_for('popularquiz') }}">Popular Quiz</a>
+                        </li>
+                    </ul>
+                    <a href="{{ url_for('logout') }}"
+                        class="btn bg-body-tertiary text-dark border border-2 border-dark rounded-2 px-4 py-2 fs-6">
+                        Logout
+                    </a>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+{% endblock %}
+
+{% block content %}
+    <section class="w-100 d-flex align-items-center bg-dark mt-5 py-3 px-3">
+      <div class="container-fluid d-flex align-items-center justify-content-between">
+        <div class="d-flex flex-column">
+          <small class="text-secondary fw-semibold">Quiz name</small>
+          <div class="text-white fs-5 fw-bold">{{ skill.name }}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-fluid min-vh-100">
+      <div class="row align-items-center py-5">
+        <div class="col-12 col-md-7 col-lg-6">
+          <div class="px-4 px-md-5 mx-auto" style="max-width:720px;">
+            <!-- Timer Block -->
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <h5 class="text-dark">Time Left:</h5>
+              <span id="timer" class="fs-5 fw-bold text-danger"></span>
+            </div>
+
+            <form id="quizForm" method="POST" action="{{ url_for('testresult', skill_id=skill.id) }}">
+              <div id="quiz">
+                {% for question in questions %}
+                {% set qnum = loop.index %}
+                <div class="question {% if loop.first %}active{% endif %}" id="q{{ loop.index }}">
+                  <div class="fs-5 fw-semibold text-dark">
+                    Question {{ qnum }} of {{ skill.questions|length }}:
+                  </div>
+
+                  <div class="mt-4 fs-5 text-dark" style="max-width:520px;">
+                    {{ question.question_text }}
+                  </div>
+
+                  <div class="mt-4" style="max-width:520px;">
+                    {% for answer in question.answers %}
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="radio"
+                            name="question_{{ question.id }}"
+                            id="q{{ qnum }}a{{ loop.index }}"
+                            value="{{ answer.id }}">
+                      <label class="form-check-label fw-bold text-secondary"
+                            for="q{{ qnum }}a{{ loop.index }}">
+                        {{ answer.answer_text }}
+                      </label>
+                    </div>
+                    {% endfor %}
+                  </div>
+
+                  <div class="d-flex justify-content-between mt-5">
+                    {% if not loop.first %}
+                    <button type="button" class="btn btn-secondary px-4 py-2 fw-bold rounded-3 prev-btn" data-question-num="{{ qnum }}">
+                      Previous
+                    </button>
+                    {% else %}
+                    <div></div>
+                    {% endif %}
+
+                    {% if loop.last %}
+                    <button type="submit" class="btn btn-success px-4 py-2 fw-bold rounded-3">
+                      Submit
+                    </button>
+                    {% else %}
+                    <button type="button" class="btn btn-info text-white px-4 py-2 fw-bold rounded-3 next-btn" data-question-num="{{ qnum }}">
+                      Next
+                    </button>
+                    {% endif %}
+                  </div>
+                </div>
+                {% else %}
+                <p>There are no questions for this skill yet.</p>
+                {% endfor %}
+              </div>
+        </form>
+      </div>
+    </div>
+
+        <div class="col-12 col-md-5 col-lg-6 d-none d-md-flex justify-content-center">
+          <div class="w-100" style="max-width:620px;">
+            <div class="bg-dark" style="height:24px;"></div>
+            <div class="position-relative overflow-hidden bg-white" style="height:360px;">
+              <img src="{{ url_for('static', filename='images/quiz.jpg') }}" alt="Artwork" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" />
+            </div>
+            <div class="bg-dark" style="height:24px;"></div>
+          </div>
+        </div>
+
+        <div class="col-12 d-block d-md-none mt-4">
+          <div class="w-100">
+            <div class="bg-dark" style="height:18px;"></div>
+            <div class="position-relative overflow-hidden bg-white" style="height:240px;">
+              <img src="{{ url_for('static', filename='images/quiz.jpg') }}" alt="Artwork" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" />
+            </div>
+            <div class="bg-dark" style="height:18px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% block scripts %}
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const questions = document.querySelectorAll(".question");
+    
+    // Next button click
+    document.querySelectorAll(".next-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+        const currentNum = parseInt(this.dataset.questionNum);
+        document.getElementById("q" + currentNum).classList.remove("active");
+        document.getElementById("q" + (currentNum + 1)).classList.add("active");
+        });
+    });
+
+    // Previous button click
+    document.querySelectorAll(".prev-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+        const currentNum = parseInt(this.dataset.questionNum);
+        document.getElementById("q" + currentNum).classList.remove("active");
+        document.getElementById("q" + (currentNum - 1)).classList.add("active");
+        });
+    });
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const totalQuestions = document.querySelectorAll('.question').length;
+    
+    let duration = totalQuestions * 30;
+
+    const display = document.getElementById('timer');
+    const form = document.getElementById('quizForm');
+
+    function startTimer(seconds) {
+        let timer = seconds, minutes, secs;
+        const interval = setInterval(function () {
+            minutes = Math.floor(timer / 60);
+            secs = timer % 60;
+            if (display) {
+                display.textContent = `${minutes}:${secs < 10 ? "0" + secs : secs}`;
+
+            }
+
+            if (--timer < 0) {
+                clearInterval(interval);
+                form.submit();
+            }
+        }, 1000);
+    }
+
+    if (display) startTimer(duration);
+    });
+
+    </script>
+    {% endblock %}
+
+{% endblock %}
