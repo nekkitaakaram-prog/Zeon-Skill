@@ -286,27 +286,133 @@
         </div>
       </div>
 
-       <!-- Cards Grid -->
+      <!-- Cards Grid -->
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-4">
-        {% for skill in skills %}
+        <!-- card-1 -->
         <div class="col">
-          <div class="card border-0 h-100 p-4"{% if loop.index is odd %} style="background-color: #fff2e6"{% endif %}>
-            <div class="card-img1"><img src="{{ url_for('static', filename='images/python.png') }}" alt="{{ skill.name }}" /></div>
+          <div class="card border-0 h-100 p-4" style="background-color: #fff2e6">
+            <div class="card-img1">
+              <img src="static/images/java (1).png" alt="Core and Adv.Java" />
+            </div>
             <div class="card-body">
-              <h5 class="card-title">{{ skill.name }}</h5>
-              <p class="txt">({{ skill.questions|length }} questions){% if skill.level %} - {{ skill.level }}{% endif %}</p>
-              <p class="card-text">{{ skill.description or "" }}</p>
+              <h5 class="card-title">Core and Adv.Java</h5>
+              <p class="txt">(30 questions)</p>
+              <p class="card-text">
+                Test your basics in structure and styling for web development.
+              </p>
             </div>
             <div class="text-end">
-              <a href="{{ url_for('testqn', skill_id=skill.id) }}" class="fw-semibold text-decoration-none" style="color: #007bff">
+              <a href="{{ url_for('quizview') }}" class="fw-semibold text-decoration-none" style="color: #007bff">
                 Start Quiz <i class="fas fa-long-arrow-alt-right"></i>
               </a>
             </div>
           </div>
         </div>
-        {% else %}
-        <p class="text-muted col-12">No quizzes have been added yet.</p>
-        {% endfor %}
+
+        <!-- card-2 -->
+        <div class="col">
+          <div class="card border-0 h-100 p-4">
+            <div class="card-img2">
+              <img src="static/images/sql-server (1).png" alt="Python with SQL" />
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Python with SQL</h5>
+              <p class="txt">(30 questions)</p>
+              <p class="card-text">
+                Assess your core understanding of Python and SQL integration.
+              </p>
+            </div>
+            <div class="text-end">
+              <a href="{{ url_for('quizview') }}" class="fw-semibold text-decoration-none" style="color: #007bff">
+                Start Quiz <i class="fas fa-long-arrow-alt-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- card-3 -->
+        <div class="col">
+          <div class="card border-0 h-100 p-4" style="background-color: #fff2e6">
+            <div class="card-img1">
+              <img src="static/images/python.png" alt="Python Programming" />
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Python Programming</h5>
+              <p class="txt">(30 questions)</p>
+              <p class="card-text">
+                Solve syntax, logic, and code-based Python MCQs.
+              </p>
+            </div>
+            <div class="text-end">
+              <a href="{{ url_for('quizview') }}" class="fw-semibold text-decoration-none" style="color: #007bff">
+                Start Quiz <i class="fas fa-long-arrow-alt-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- card-4 -->
+        <div class="col">
+          <div class="card border-0 h-100 p-4">
+            <div class="card-img2">
+              <img src="static/images/java frameworks.jpg" alt="Java Frameworks" />
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Java Frameworks</h5>
+              <p class="txt">(30 questions)</p>
+              <p class="card-text">
+                However a small line of blind text by the name.
+              </p>
+            </div>
+            <div class="text-end">
+              <a href="{{ url_for('quizview') }}" class="fw-semibold text-decoration-none" style="color: #007bff">
+                Start Quiz <i class="fas fa-long-arrow-alt-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- card-5 -->
+        <div class="col">
+          <div class="card border-0 h-100 p-4" style="background-color: #fff2e6">
+            <div class="card-img1">
+              <img src="static/images/java.png" alt="Core Java" />
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Core Java</h5>
+              <p class="txt">(30 questions)</p>
+              <p class="card-text">
+                Questions around full-stack logic, tools, and deployment.
+              </p>
+            </div>
+            <div class="text-end">
+              <a href="{{ url_for('quizview') }}" class="fw-semibold text-decoration-none" style="color: #007bff">
+                Start Quiz <i class="fas fa-long-arrow-alt-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- card-6 -->
+        <div class="col">
+          <div class="card border-0 h-100 p-4">
+            <div class="card-img2">
+              <img src="/static/images/social.png" alt="DOTNET" />
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">DOTNET</h5>
+              <p class="txt">(30 questions)</p>
+              <p class="card-text">
+                Questions around full-stack logic, tools, and deployment.
+              </p>
+            </div>
+            <div class="text-end">
+              <a href="{{ url_for('quizview') }}" class="fw-semibold text-decoration-none" style="color: #007bff">
+                Start Quiz <i class="fas fa-long-arrow-alt-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
       <!-- row end -->
     </div>
