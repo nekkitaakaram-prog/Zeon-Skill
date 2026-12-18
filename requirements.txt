@@ -1,0 +1,10 @@
+Flask>=3.0
+Flask-SQLAlchemy>=3.1
+Flask-WTF>=1.2
+requests>=2.31
+gunicorn>=22.0
+psycopg2-binary>=2.9   # PostgreSQL driver (used when deployed)
+# optional: only if you use MySQL
+# PyMySQL>=1.1
+# for tests
+pytest>=8.0

@@ -1,0 +1,82 @@
+{% extends 'dashboard.html' %}
+{% block title %} view-results {% endblock %}
+{% block content %}
+<div class="d-flex flex-row justify-content-between">
+        <h3 class="Categories">User Result Details</h3>
+        <!-- Button trigger modal -->
+        <a href=" {{ url_for('skillsresults') }}">
+        <button
+          type="button"
+          class="btn btn-secondary h-75"
+          data-bs-toggle="modal"
+          data-bs-target="#exampleModal"
+        >
+          Back
+        </button>
+        </a>
+      </div>
+      
+
+    <div class="skills-card mb-3">
+        <div class="section-header mb-4">
+            <h5>User Information</h5>
+        </div>
+        <div class="d-flex flex-wrap gap-custom">
+            <div>
+                <p><b>Name: </b> {{ user_info.name }}</p>
+                <p><b>Email: </b> {{ user_info.email }}</p>
+                <p><b>category: </b> {{ user_info.category }}</p>
+            </div>
+            <div>
+                <p><b>Skill/Test: </b> {{ user_info.skill }}</p>
+                <p><b>Level: </b> {{ user_info.level }}</p>
+                <p><b>Date: </b> {{ user_info.date }}</p>
+            </div>
+           
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <div class="card p-4 text-center ">
+        <h4><b>{{ score_info.score }}/{{ score_info.total }}</b></h4>
+        <h6>Score</h6>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-4 text-center">
+        <h4><b>{{ score_info.percentage }}%</b></h4>
+        <h6>Percentage</h6>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card p-4 text-center">
+        <h4><b>{{ score_info.status }}</b></h4>
+        <h6>Status</h6>
+      </div>
+    </div>    
+  </div>
+
+ <!-- Accordion for questions -->
+<div class="accordion accordion-flush mb-3" id="accordionFlushExample">
+    {% for q in questions_results %}
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapse{{ loop.index }}" aria-expanded="false" aria-controls="flush-collapse{{ loop.index }}">
+                Question {{ loop.index }}
+            </button>
+        </h2>
+        <div id="flush-collapse{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+                <p><b>Q:</b> {{ q.question }}</p>
+                <p><b>Your Answer:</b> {{ q.user_answer }}</p>
+                <p><b>Correct Answer:</b> {{ q.correct_answer }}</p>
+                <p><b>Result:</b> {{ "Correct" if q.is_correct else "Wrong" }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'testresult.html' %}
+{% block title %} Leaderboard | Zeon Skill {% endblock %}
+{% block content %}
+<section class="mt-5 py-4">
+  <div class="container">
+    <div class="card shadow border-0 rounded-4 bg-white">
+      <div class="card-body p-4 p-md-5">
+        <h3 class="mb-1">{{ skill.name }} Leaderboard</h3>
+        <p class="text-muted">Top 10 scores (timed-out attempts are not listed)</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+              <tr><th style="width:70px">Rank</th><th>Name</th><th>Score</th><th>Percentage</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+              {% for r in rows %}
+              <tr {% if r.user_id == session.get('user_id') %}class="table-primary"{% endif %}>
+                <td>{{ loop.index }}</td>
+                <td>{{ r.user_name }}</td>
+                <td>{{ r.score }} / {{ r.total }}</td>
+                <td>{{ '%.0f'|format(r.percentage) }}%</td>
+                <td>{{ r.submitted_at.strftime('%d %b %Y') }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5" class="text-center text-muted">No attempts yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <a href="{{ url_for('viewresult') }}" class="btn btn-outline-secondary btn-sm mt-3">Back to My Results</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
