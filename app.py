@@ -286,7 +286,7 @@ def logout():
 def home():
     if session.get("role") != "user":
         return redirect(url_for("dashboard"))
-        skills = Skill.query.order_by(Skill.id.desc()).limit(6).all()
+    skills = Skill.query.order_by(Skill.id.desc()).limit(6).all()
     return render_template("home.html", skills=skills, header=True, footer=True)
 
 
@@ -333,7 +333,7 @@ def testqn(skill_id):
 @app.route("/quizview")
 @login_required
 def quizview():
-        return redirect(url_for("popularquiz"))
+    return redirect(url_for("popularquiz"))
 
 
 @app.route("/testresult/<int:skill_id>", methods=["POST"])
